@@ -168,6 +168,63 @@ section[data-testid="stSidebar"] button {
     color: #ffffff !important;
 }
 
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] p,
+div[data-testid="stMetricLabel"] label {
+    color: #475569 !important;
+    opacity: 1 !important;
+}
+
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] div {
+    color: #064E49 !important;
+    opacity: 1 !important;
+}
+
+div[data-testid="stMetricDelta"],
+div[data-testid="stMetricDelta"] p {
+    opacity: 1 !important;
+}
+
+div[data-testid="stFormSubmitButton"] button,
+button[kind="secondaryFormSubmit"] {
+    background-color: #087C70 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+div[data-testid="stFormSubmitButton"] button p,
+div[data-testid="stFormSubmitButton"] button span {
+    color: #FFFFFF !important;
+}
+
+div[data-testid="stFormSubmitButton"] button:hover {
+    background-color: #075E56 !important;
+    color: #FFFFFF !important;
+}
+
+div[data-testid="stAlert"] {
+    background-color: #EFF8F7 !important;
+    border: 1px solid #D5E8E5 !important;
+    border-radius: 12px !important;
+    color: #183B3A !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] div {
+    color: #183B3A !important;
+    opacity: 1 !important;
+}
+
+.block-container p,
+.block-container label,
+.block-container [data-testid="stCaptionContainer"] {
+    color: #475569;
+}
+
 </style>"""
 st.markdown(CSS.replace("ACC", tema["acc"]).replace("DARK", tema["dark"]).replace("SOFT", tema["soft"]),
             unsafe_allow_html=True)
