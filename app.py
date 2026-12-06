@@ -95,136 +95,284 @@ j = st.sidebar.radio("Halaman (jenjang)", ["SD", "SMP"], format_func=lambda x: {
 tema = TEMA[j]
 CSS = """<style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-html{font-size:17px}
-html,body,.stApp,[class*="css"]{font-family:'Inter',sans-serif;color:#1f2937}
-.stApp{background:linear-gradient(180deg,SOFT 0,#f6f8fb 360px)}
-#MainMenu,footer{visibility:hidden}
-header[data-testid="stHeader"]{background:transparent}
-.block-container{padding-top:1.2rem;max-width:1600px;padding-left:2.5rem;padding-right:2.5rem}
-section[data-testid="stSidebar"]{background:#fff;border-right:1px solid #e5e7eb}
-section[data-testid="stSidebar"] h1,section[data-testid="stSidebar"] h2,section[data-testid="stSidebar"] h3{
-  border:0;padding:0;font-size:1.15rem}
-h1,h2,h3{font-family:'Poppins',sans-serif;color:DARK;letter-spacing:-.2px}
-.block-container h2,.block-container h3{border-left:6px solid ACC;padding-left:.7rem;margin-top:.8rem;margin-bottom:.3rem}
-.block-container h2{font-size:1.5rem;line-height:1.3}.block-container h3{font-size:1.25rem}
-.hero{background:linear-gradient(120deg,DARK 0%,ACC 70%,#ffffff22 140%);border-radius:18px;padding:26px 32px;
-  color:#fff;box-shadow:0 10px 28px -10px ACC;margin-bottom:1.1rem;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
-  background:radial-gradient(circle,#ffffff30,#ffffff00 70%)}
-.hero .chips span{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;
-  padding:3px 13px;margin:0 8px 8px 0;font-size:.8rem;font-weight:600;letter-spacing:.4px;color:#fff}
-.hero .judul{font-family:'Poppins',sans-serif;font-weight:700;font-size:2rem;line-height:1.2;color:#fff;margin:2px 0 6px}
-.hero .sub{font-size:1rem;color:#ffffffe6;max-width:820px}
-div[data-testid="stMetric"]{background:#fff;border:1px solid #e5e7eb;border-top:5px solid ACC;border-radius:14px;
-  padding:12px 16px;box-shadow:0 4px 14px -8px #0f172a55;transition:transform .15s}
-div[data-testid="stMetric"]:hover{transform:translateY(-3px)}
-div[data-testid="stMetricLabel"]{font-size:.95rem;color:#475569;font-weight:600}
-div[data-testid="stMetricValue"]{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.5rem;color:DARK}
-div[data-testid="stMetricValue"] div{overflow:visible;text-overflow:clip;white-space:normal}
-div[data-testid="stPlotlyChart"],div[data-testid="stDataFrame"]{background:#fff;border:1px solid #e5e7eb;
-  border-radius:14px;padding:8px;box-shadow:0 4px 14px -10px #0f172a66}
-iframe{border-radius:14px;border:1px solid #d7dde5;box-shadow:0 6px 18px -10px #0f172a88}
-div[data-testid="stExpander"]{background:#fff;border:1px solid #e5e7eb;border-radius:12px}
-button[kind="secondaryFormSubmit"],div[data-testid="stFormSubmitButton"] button{background:ACC;color:#fff;border:0;
-  border-radius:10px;font-weight:600;padding:.5rem 1rem}
-div[data-testid="stFormSubmitButton"] button:hover{background:DARK;color:#fff}
-div[data-testid="stForm"]{background:SOFT;border:1px solid #e5e7eb;border-radius:14px}
-[data-testid="stCaptionContainer"],.stCaption{font-size:.95rem;color:#475569}
 
-/* FIX WARNA TEKS SIDEBAR */
-section[data-testid="stSidebar"] {
-    background: #ffffff !important;
-    color: #1f2937 !important;
+html {font-size:17px}
+
+html,body,.stApp,[class*="css"] {
+    font-family:'Inter',sans-serif;
+    color:#1f2937;
 }
 
-/* Judul dan teks Markdown sidebar */
+.stApp {
+    background:linear-gradient(180deg,SOFT 0,#f6f8fb 360px);
+    --primary-color:ACC;
+}
+
+#MainMenu,footer {visibility:hidden}
+
+header[data-testid="stHeader"] {
+    background:transparent;
+}
+
+.block-container {
+    padding-top:1.2rem;
+    max-width:1600px;
+    padding-left:2.5rem;
+    padding-right:2.5rem;
+}
+
+/* SIDEBAR */
+section[data-testid="stSidebar"] {
+    background:SOFT !important;
+    border-right:1px solid #e5e7eb;
+}
+
 section[data-testid="stSidebar"] h1,
 section[data-testid="stSidebar"] h2,
-section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] h3 {
+    border:0;
+    padding:0;
+    font-size:1.15rem;
+    color:DARK !important;
+}
+
 section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] span,
 section[data-testid="stSidebar"] label,
-section[data-testid="stSidebar"] div[data-testid="stWidgetLabel"] p {
-    color: #1f2937 !important;
-    opacity: 1 !important;
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    color:#1f2937 !important;
+    opacity:1 !important;
 }
 
-/* Radio button */
-section[data-testid="stSidebar"] .stRadio label,
-section[data-testid="stSidebar"] .stCheckbox label {
-    color: #1f2937 !important;
-    opacity: 1 !important;
+/* JUDUL */
+h1,h2,h3 {
+    font-family:'Poppins',sans-serif;
+    color:DARK;
+    letter-spacing:-.2px;
 }
 
-/* Slider dan keterangan widget */
-section[data-testid="stSidebar"] [data-testid="stSlider"] *,
-section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    color: #1f2937 !important;
-    opacity: 1 !important;
+.block-container h2,
+.block-container h3 {
+    border-left:6px solid ACC;
+    padding-left:.7rem;
+    margin-top:.8rem;
+    margin-bottom:.3rem;
 }
 
-/* Pertahankan tulisan tombol putih */
-section[data-testid="stSidebar"] button {
-    color: #ffffff !important;
+.block-container h2 {
+    font-size:1.5rem;
+    line-height:1.3;
+}
+
+.block-container h3 {
+    font-size:1.25rem;
+}
+
+/* HERO */
+.hero {
+    background:linear-gradient(120deg,DARK 0%,ACC 70%,#ffffff22 140%);
+    border-radius:18px;
+    padding:26px 32px;
+    color:#fff;
+    box-shadow:0 10px 28px -10px ACC;
+    margin-bottom:1.1rem;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:after {
+    content:"";
+    position:absolute;
+    right:-60px;
+    top:-60px;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle,#ffffff30,#ffffff00 70%);
+}
+
+.hero .chips span {
+    display:inline-block;
+    background:#ffffff26;
+    border:1px solid #ffffff55;
+    border-radius:999px;
+    padding:3px 13px;
+    margin:0 8px 8px 0;
+    font-size:.8rem;
+    font-weight:600;
+    letter-spacing:.4px;
+    color:#fff;
+}
+
+.hero .judul {
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:2rem;
+    line-height:1.2;
+    color:#fff;
+    margin:2px 0 6px;
+}
+
+.hero .sub {
+    font-size:1rem;
+    color:#ffffffe6;
+    max-width:820px;
+}
+
+/* METRIC CARDS */
+div[data-testid="stMetric"] {
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-top:5px solid ACC;
+    border-radius:14px;
+    padding:12px 16px;
+    box-shadow:0 4px 14px -8px #0f172a55;
+    transition:transform .15s;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform:translateY(-3px);
 }
 
 div[data-testid="stMetricLabel"],
-div[data-testid="stMetricLabel"] p,
-div[data-testid="stMetricLabel"] label {
-    color: #475569 !important;
-    opacity: 1 !important;
+div[data-testid="stMetricLabel"] p {
+    font-size:.95rem;
+    color:#475569 !important;
+    font-weight:600;
+    opacity:1 !important;
 }
 
 div[data-testid="stMetricValue"],
 div[data-testid="stMetricValue"] div {
-    color: #064E49 !important;
-    opacity: 1 !important;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:DARK !important;
+    opacity:1 !important;
+    overflow:visible;
+    text-overflow:clip;
+    white-space:normal;
 }
 
 div[data-testid="stMetricDelta"],
 div[data-testid="stMetricDelta"] p {
-    opacity: 1 !important;
+    opacity:1 !important;
+}
+
+/* FORM DAN TOMBOL */
+div[data-testid="stForm"] {
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
 }
 
 div[data-testid="stFormSubmitButton"] button,
 button[kind="secondaryFormSubmit"] {
-    background-color: #087C70 !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    font-weight: 700 !important;
-    opacity: 1 !important;
+    background:ACC !important;
+    color:#fff !important;
+    border:0 !important;
+    border-radius:10px;
+    font-weight:700;
+    padding:.5rem 1rem;
+    opacity:1 !important;
 }
 
 div[data-testid="stFormSubmitButton"] button p,
-div[data-testid="stFormSubmitButton"] button span {
-    color: #FFFFFF !important;
+div[data-testid="stFormSubmitButton"] button span,
+button[kind="secondaryFormSubmit"] p {
+    color:#fff !important;
 }
 
-div[data-testid="stFormSubmitButton"] button:hover {
-    background-color: #075E56 !important;
-    color: #FFFFFF !important;
+div[data-testid="stFormSubmitButton"] button:hover,
+button[kind="secondaryFormSubmit"]:hover {
+    background:DARK !important;
+    color:#fff !important;
 }
 
+/* SLIDER */
+section[data-testid="stSidebar"] [data-testid="stSlider"] {
+    color:DARK !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"] {
+    background-color:ACC !important;
+    border-color:ACC !important;
+}
+
+/* RADIO DAN TOGGLE */
+section[data-testid="stSidebar"] [data-testid="stRadio"],
+section[data-testid="stSidebar"] [data-testid="stToggle"] {
+    color:#1f2937 !important;
+}
+
+/* PLOT DAN TABEL */
+div[data-testid="stPlotlyChart"],
+div[data-testid="stDataFrame"] {
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:8px;
+    box-shadow:0 4px 14px -10px #0f172a66;
+}
+
+iframe {
+    border-radius:14px;
+    border:1px solid #d7dde5;
+    box-shadow:0 6px 18px -10px #0f172a88;
+}
+
+/* EXPANDER */
+div[data-testid="stExpander"] {
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+}
+
+/* ALERT DAN INFO */
 div[data-testid="stAlert"] {
-    background-color: #EFF8F7 !important;
-    border: 1px solid #D5E8E5 !important;
-    border-radius: 12px !important;
-    color: #183B3A !important;
+    background:SOFT !important;
+    border:1px solid ACC !important;
+    border-radius:12px !important;
+    color:DARK !important;
 }
 
 div[data-testid="stAlert"] p,
 div[data-testid="stAlert"] span,
 div[data-testid="stAlert"] div {
-    color: #183B3A !important;
-    opacity: 1 !important;
+    color:DARK !important;
+    opacity:1 !important;
 }
 
+/* TEKS HALAMAN UTAMA */
 .block-container p,
 .block-container label,
-.block-container [data-testid="stCaptionContainer"] {
-    color: #475569;
+.block-container [data-testid="stCaptionContainer"],
+.stCaption {
+    font-size:.95rem;
+    color:#334155;
+    opacity:1;
 }
 
+/* MAP */
+iframe {
+    border-radius:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+    .block-container {
+        padding-left:1rem;
+        padding-right:1rem;
+    }
+
+    .hero {
+        padding:20px;
+    }
+
+    .hero .judul {
+        font-size:1.5rem;
+    }
+}
 </style>"""
 st.markdown(CSS.replace("ACC", tema["acc"]).replace("DARK", tema["dark"]).replace("SOFT", tema["soft"]),
             unsafe_allow_html=True)
@@ -393,7 +541,10 @@ if len(baru):
                   "Longitude": baru.geometry.x.round(4).values}, hide_index=True, use_container_width=True,
                  height=38 + 35 * len(baru))
 else:
-    st.info("Saat ini kondisi eksisting. Geser slider 'Tambah berapa sekolah baru?' untuk melihat lokasi rekomendasi.")
+    st.info(
+        f"Belum ada penambahan sekolah {j} pada skenario ini. "
+        "Lokasi rekomendasi akan ditampilkan setelah jumlah sekolah baru ditentukan."
+    )
 
 st.caption("Catatan: lokasi yang ditampilkan merupakan rekomendasi awal berdasarkan kriteria jarak berbobot "
            "(model p-Median) dengan jarak Euclidean, sehingga belum mempertimbangkan jaringan jalan, kondisi medan, "
