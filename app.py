@@ -130,6 +130,44 @@ button[kind="secondaryFormSubmit"],div[data-testid="stFormSubmitButton"] button{
 div[data-testid="stFormSubmitButton"] button:hover{background:DARK;color:#fff}
 div[data-testid="stForm"]{background:SOFT;border:1px solid #e5e7eb;border-radius:14px}
 [data-testid="stCaptionContainer"],.stCaption{font-size:.95rem;color:#475569}
+
+/* FIX WARNA TEKS SIDEBAR */
+section[data-testid="stSidebar"] {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+/* Judul dan teks Markdown sidebar */
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] div[data-testid="stWidgetLabel"] p {
+    color: #1f2937 !important;
+    opacity: 1 !important;
+}
+
+/* Radio button */
+section[data-testid="stSidebar"] .stRadio label,
+section[data-testid="stSidebar"] .stCheckbox label {
+    color: #1f2937 !important;
+    opacity: 1 !important;
+}
+
+/* Slider dan keterangan widget */
+section[data-testid="stSidebar"] [data-testid="stSlider"] *,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #1f2937 !important;
+    opacity: 1 !important;
+}
+
+/* Pertahankan tulisan tombol putih */
+section[data-testid="stSidebar"] button {
+    color: #ffffff !important;
+}
+
 </style>"""
 st.markdown(CSS.replace("ACC", tema["acc"]).replace("DARK", tema["dark"]).replace("SOFT", tema["soft"]),
             unsafe_allow_html=True)
